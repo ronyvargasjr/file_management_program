@@ -17,18 +17,31 @@ video_dir = r"C:\Users\ronyv\Downloads\video"
 fdmprinter_dir = r"C:\Users\ronyv\Downloads\3D-Printing"
 misc_dir = r"C:\Users\ronyv\Downloads\miscellaneous"
 
+
+def create_dir(directory):
+    try:
+        os.mkdir(f"{directory}")
+    except FileExistsError as exc:
+        print(exc)
+
+
+def move_file(file_to_move, move_to_dir):
+    shutil.move(f"{download_dir}\{file_to_move}", move_to_dir)
+
+
 #access files in computer
 enteries = os.listdir(download_dir)         #create list of directories/files in directory
 for entry in enteries:                      #for every directory/file in the list
     if entry.endswith(".mp4"):              #if it ends with MP4   
+        create_dir(video_dir)
+        move_file(entry, video_dir)
         print(entry)                        #print that directory/file
     elif entry.endswith(".pdf"):
         print(entry)
                                 
 
 
-def move_file():
-    shutil.move("file_to_move", "dir_move_to")
+
 
 def detect_file_type():
     pdf_file = glob.glob("*.pdf")
@@ -38,8 +51,7 @@ def detect_file_type():
 #     print(file_name)
 
 
-def create_dir():
-    os.mkdir("example_directory")
+
 
 
 
